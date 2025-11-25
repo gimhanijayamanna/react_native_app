@@ -1,4 +1,161 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Sportify - Sports Information App 🏆
+
+A modern React Native CLI application for browsing sports information, managing favourites, and staying connected with your favorite sports.
+
+## 📱 About
+
+**Domain**: Sports & Lifestyle  
+**Index Number**: 224084L (Last digit: 4)
+
+Sportify is a comprehensive sports information app that allows users to:
+- Browse various sports and their details
+- Search and explore teams
+- Mark sports as favourites
+- Manage user profile
+- Persist data locally for offline access
+
+## 🎯 Features
+
+### ✅ Required Features Implemented
+- **Authentication**: Login and Register with validation (Yup + Formik)
+- **Home Screen**: Browse sports list with cards and pull-to-refresh
+- **Details Screen**: View sport details with option to favourite
+- **Favourites Screen**: Manage your favourite sports (persisted locally)
+- **Profile Screen**: View user info, stats, and logout
+- **Navigation**: Stack + Bottom Tab navigation with smooth transitions
+- **State Management**: Redux Toolkit with three slices (auth, sports, favourites)
+- **Data Persistence**: AsyncStorage + Redux Persist for offline support
+- **API Integration**: TheSportsDB API for real sports data
+- **UI Components**: Reusable Card, Button, Input, Loading, EmptyState components
+- **Form Validation**: Robust validation with Yup schemas
+
+### 🎨 Design Features
+- Clean and modern UI with consistent styling
+- Professional color scheme (Primary: #FF6B35, Secondary: #004E89)
+- Rounded cards with elegant shadows
+- Responsive layout for all screen sizes
+- Emoji icons for friendly UX
+- Loading states and empty states
+
+## 🔧 Technologies Used
+
+- **Framework**: React Native CLI 0.82
+- **Language**: TypeScript
+- **Navigation**: React Navigation v6 (Stack + Bottom Tabs)
+- **State Management**: Redux Toolkit
+- **Data Persistence**: AsyncStorage + Redux Persist
+- **Form Validation**: Formik + Yup
+- **HTTP Client**: Axios
+- **Icons**: Emoji (no external icon dependencies needed)
+
+## 📚 API Documentation
+
+### TheSportsDB API
+Base URL: `https://www.thesportsdb.com/api/v1/json/3`
+
+**Endpoints Used:**
+- `GET /all_sports.php` - List all sports
+- `GET /all_leagues.php` - List all leagues  
+- `GET /searchteams.php?t={name}` - Search teams
+- `GET /lookupteam.php?id={id}` - Team details
+
+### Authentication API
+Uses DummyJSON API for demo authentication:
+- **Demo Credentials**: 
+  - Username: `demo`
+  - Password: `demo123`
+
+## 📁 Project Structure
+
+```
+rnapp/
+├── src/
+│   ├── api/              # API client and endpoints
+│   │   └── client.ts
+│   ├── components/       # Reusable UI components
+│   │   ├── Card.tsx
+│   │   ├── Button.tsx
+│   │   ├── Input.tsx
+│   │   ├── Loading.tsx
+│   │   └── EmptyState.tsx
+│   ├── navigation/       # Navigation configuration
+│   │   └── RootNavigator.tsx
+│   ├── screens/          # Screen components
+│   │   ├── Auth/
+│   │   │   ├── LoginScreen.tsx
+│   │   │   └── RegisterScreen.tsx
+│   │   ├── Home/
+│   │   │   ├── HomeScreen.tsx
+│   │   │   └── DetailsScreen.tsx
+│   │   ├── Favourites/
+│   │   │   └── FavouritesScreen.tsx
+│   │   └── Profile/
+│   │       └── ProfileScreen.tsx
+│   ├── store/            # Redux store and slices
+│   │   ├── index.ts
+│   │   └── slices/
+│   │       ├── authSlice.ts
+│   │       ├── sportsSlice.ts
+│   │       └── favouriteSlice.ts
+│   ├── theme/            # Theme configuration
+│   │   └── theme.ts
+│   └── types/            # TypeScript type definitions
+│       └── index.ts
+├── android/              # Android native code
+├── ios/                  # iOS native code
+├── App.tsx               # Root component
+└── package.json
+```
+
+## 🔐 Authentication Flow
+
+1. User opens app → shows Login screen
+2. Can register a new account or login with demo credentials
+3. On successful login → navigates to Home (Main Tabs)
+4. User data persisted in AsyncStorage
+5. On app restart → auto-login if user session exists
+6. Logout clears all persisted data
+
+## 💾 Data Persistence
+
+- **User Authentication**: Persisted via Redux Persist + AsyncStorage
+- **Favourites**: Persisted via Redux Persist + AsyncStorage
+- **Keys Used**:
+  - `@sportify:user` - User data
+  - `@sportify:favourites` - Favourites list
+  - `persist:auth` - Auth state
+  - `persist:favourites` - Favourites state
+
+## 📝 Assignment Checklist
+
+- [x] Domain: Sports & Lifestyle (Index digit 4)
+- [x] Login screen with email/username + password validation
+- [x] Register screen with all fields + validation
+- [x] Home screen with sports list from API
+- [x] Details screen with full info + favourite button
+- [x] Favourites screen with persisted favourites
+- [x] Profile screen with user info + logout
+- [x] Stack + Bottom Tab navigation
+- [x] Redux Toolkit with 3 slices (auth, sports, favourites)
+- [x] AsyncStorage + Redux Persist
+- [x] TheSportsDB API integration
+- [x] DummyJSON auth API integration
+- [x] Reusable UI components
+- [x] Clean and modern UI design
+- [x] TypeScript throughout
+- [x] Error handling with alerts
+- [x] Loading and empty states
+- [x] Pull-to-refresh on lists
+
+## 👨‍💻 Author
+
+**Gimhani Jayamanna**  
+Index: 224084L  
+GitHub: [@gimhanijayamanna](https://github.com/gimhanijayamanna)
+
+---
+
+This is a [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
 
