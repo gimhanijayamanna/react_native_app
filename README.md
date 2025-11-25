@@ -150,7 +150,6 @@ rnapp/
 ## 👨‍💻 Author
 
 **Gimhani Jayamanna**  
-Index: 224084L  
 GitHub: [@gimhanijayamanna](https://github.com/gimhanijayamanna)
 
 ---
